@@ -310,6 +310,12 @@ h4 {
   border: none;
 }
 
+/* While loading, hide the border (an empty img would show as a vertical line).
+   A small script adds .loaded once the image arrives. */
+.js #exhibit img:not(.loaded) {
+  border-color: transparent;
+}
+
 /* Horizontal lines (--- in a post): same width as the text column */
 #exhibit hr {
   width: 60%;

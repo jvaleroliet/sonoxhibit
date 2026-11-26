@@ -1,0 +1,14 @@
+<script>
+	// Show the photo border only once the image has loaded (avoids a vertical line while loading)
+	(function () {
+		document.documentElement.classList.add('js');
+		function mark(img) { img.classList.add('loaded'); }
+		document.querySelectorAll('#exhibit img').forEach(function (img) {
+			if (img.complete && img.naturalWidth) { mark(img); }
+			else {
+				img.addEventListener('load', function () { mark(img); });
+				img.addEventListener('error', function () { mark(img); });
+			}
+		});
+	})();
+</script>
