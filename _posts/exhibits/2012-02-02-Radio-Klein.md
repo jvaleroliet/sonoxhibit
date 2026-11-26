@@ -8,6 +8,7 @@ category: exhibit
 slideshow:
   - "projects/home2.jpg"
   - "projects/radioklein.jpg"
+  - "projects/kleinfliyers.png"
 ---
 
 {% include slideshow.html images=page.slideshow %}
