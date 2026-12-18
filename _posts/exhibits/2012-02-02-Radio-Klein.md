@@ -13,7 +13,7 @@ slideshow:
 
 {% include slideshow.html images=page.slideshow %}
 
-In 2020, Adrián Lattes and I created *radio klein*, a community radio station that broadcast from Madrid on weekends.
+In 2020, [Adrián Lattes](https://haztecaso.com/) and I created *radio klein*, a community radio station that broadcast from Madrid on weekends.
 
 We set up the station on a server recycling an old computer we had at home.
 
