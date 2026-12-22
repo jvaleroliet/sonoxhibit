@@ -14,14 +14,16 @@ header:
     url: https://soundcloud.com/sonomayrit
   - title: ➢ website
     url: /
-
+  - title: ➢ mastodon
+    url: https://kolektiva.social/@sonomayrit
+    
 sections:
   - title: "♫ soundmaps"
     links:
       - title: ACUSTIKAS
         url: /exhibit/ACUSTIKAS.html
         image: projects/ACUSTIKAS1.JPG
-        featured: true
+        featured: false
 
   - title: "♫ aguaespejo: radio alhara monthly"
     links:
