@@ -48,7 +48,7 @@ presets:
     fallback_format: png
     widths: [600]
     fallback_width: 600
-    size: 300px    
+    size: 600px    
     image_options:
       png:
         palette: true
