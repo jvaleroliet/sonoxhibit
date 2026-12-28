@@ -9,7 +9,7 @@
 {%- assign first_image = include.images | first -%}
 <div class="random-image" markdown="0">
 {%- for image in include.images %}
-<template>{% picture "{{ image }}" %}</template>
+<template>{% picture dithered "{{ image }}" %}</template>
 {%- endfor %}
 <noscript>{% picture "{{ first_image }}" %}</noscript>
 <script>

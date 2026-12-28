@@ -6,6 +6,7 @@ media_queries:
   mobile: "max-width: 552px"
   phone: "max-width: 736px"
 
+
 presets:
   # Small square thumbnails for the /links/ page
   thumb:
@@ -41,3 +42,18 @@ presets:
       phone: calc(100vw - 32px)
     attributes:
       img: 'loading="lazy"'   # hidden slides only download when shown
+
+  dithered:
+    formats: [png]
+    fallback_format: png
+    widths: [600]
+    fallback_width: 600
+    size: 600px    
+    image_options:
+      png:
+        palette: true
+        bitdepth: 4
+        dither: 1
+    quality: 1
+
+
