@@ -52,7 +52,7 @@ presets:
     image_options:
       png:
         palette: true
-        bitdepth: 4
+        bitdepth: 2
         dither: 1
     quality: 1
 
