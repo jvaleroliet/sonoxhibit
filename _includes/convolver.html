@@ -1,0 +1,124 @@
+{%- comment -%}
+  Live convolution reverb: the visitor hears their own microphone
+  as if they were inside one of the recorded places.
+  Usage in a post: list the impulse responses in the front matter, e.g.
+
+    irs:
+      - name: Gallery
+        file: /src/audio/ir/gallery.wav
+      - name: Tunnel
+        file: /src/audio/ir/tunnel.wav
+
+  and put  {% include convolver.html irs=page.irs %}  where it should appear.
+
+  Uses the browser's Web Audio API (ConvolverNode), no libraries.
+  The microphone only works over https (or on localhost).
+  Headphones are needed, otherwise the speakers feed back into the mic.
+{%- endcomment -%}
+<div class="convolver" markdown="0">
+<select class="convolver-ir" aria-label="Place">
+{%- for ir in include.irs %}
+<option value="{{ ir.file | relative_url }}">{{ ir.name }}</option>
+{%- endfor %}
+</select>
+<button type="button" class="convolver-toggle">&#9654; listen</button>
+<p class="convolver-note">Uses your microphone. Put on headphones.</p>
+<script>
+(function () {
+  var root = document.currentScript.parentNode;
+  var select = root.querySelector('.convolver-ir');
+  var button = root.querySelector('.convolver-toggle');
+  var note = root.querySelector('.convolver-note');
+  var noteText = note.textContent;
+
+  var ctx = null, mic = null, stream = null;
+  var current = null;          // { convolver, gain } now playing
+  var buffers = {};            // decoded impulse responses, by URL
+  var FADE = 0.05;             // seconds of crossfade when changing place
+
+  function loadIR(url) {
+    if (!buffers[url]) {
+      buffers[url] = fetch(url)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(function (data) { return ctx.decodeAudioData(data); });
+    }
+    return buffers[url];
+  }
+
+  // Build a new mic -> convolver -> gain -> speakers chain and fade it in,
+  // fading out (and then disconnecting) the previous one.
+  function usePlace(url) {
+    return loadIR(url).then(function (buffer) {
+      if (!mic) return;                  // stopped while loading
+      if (url !== select.value) return;  // another place was chosen meanwhile
+      var convolver = ctx.createConvolver();
+      convolver.buffer = buffer;
+      var gain = ctx.createGain();
+      var now = ctx.currentTime;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(1, now + FADE);
+      mic.connect(convolver);
+      convolver.connect(gain);
+      gain.connect(ctx.destination);
+
+      var old = current;
+      current = { convolver: convolver, gain: gain };
+      if (old) fadeOut(old);
+    });
+  }
+
+  function fadeOut(chain) {
+    var now = ctx.currentTime;
+    chain.gain.gain.setValueAtTime(chain.gain.gain.value, now);
+    chain.gain.gain.linearRampToValueAtTime(0, now + FADE);
+    setTimeout(function () {
+      try { mic && mic.disconnect(chain.convolver); } catch (e) {}
+      chain.gain.disconnect();
+    }, FADE * 1000 + 50);
+  }
+
+  function start() {
+    button.disabled = true;
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+    ctx.resume();
+    navigator.mediaDevices.getUserMedia({
+      // Raw signal: the browser's voice processing would ruin the reverb
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    }).then(function (s) {
+      stream = s;
+      mic = ctx.createMediaStreamSource(stream);
+      return usePlace(select.value);
+    }).then(function () {
+      button.innerHTML = '&#9632; stop';
+      root.classList.add('is-on');
+      note.textContent = noteText;
+    }).catch(function (err) {
+      stop();
+      note.textContent = err && err.name === 'NotAllowedError'
+        ? 'The microphone was blocked. Allow it in the browser to listen.'
+        : 'Could not start the audio (' + (err && (err.name || err.message)) + ').';
+    }).then(function () {
+      button.disabled = false;
+    });
+  }
+
+  function stop() {
+    if (current) { fadeOut(current); current = null; }
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    stream = null;
+    mic = null;
+    button.innerHTML = '&#9654; listen';
+    root.classList.remove('is-on');
+  }
+
+  if (!window.AudioContext && !window.webkitAudioContext || !navigator.mediaDevices) {
+    button.disabled = true;
+    note.textContent = 'This browser cannot do live audio (it needs https).';
+    return;
+  }
+
+  button.addEventListener('click', function () { mic ? stop() : start(); });
+  select.addEventListener('change', function () { if (mic) usePlace(select.value); });
+})();
+</script>
+</div>

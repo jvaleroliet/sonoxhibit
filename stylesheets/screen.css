@@ -138,7 +138,8 @@ body.visual_index { /* background: green; */ }
 body {
   font-size: 12px;
   font-family: Georgia, 'Times New Roman', Times, serif;
-  background: #fff;
+  /* background: #fff; */
+  background: #fff url(../src/Images/unprocessed/backgrounds/b_1.jpg) repeat;
   color: #000;
   line-height: 1.3em;
   /* font-weight: 300; */
@@ -351,7 +352,7 @@ h4 {
 /* think #index .container and #exhibit .container for only padding adjustments */
 #index {
   width: 215px;
-  background: #fff;
+  background: transparent;  /* let the body's tiled background show through */
   /* line-height: 1.3em; */
 }
 
@@ -945,6 +946,53 @@ textarea {
 }
 
 /* ============================================
+   CONVOLUTION REVERB (_includes/convolver.html)
+   ============================================ */
+
+#exhibit .convolver {
+  width: 60%;               /* same as the text column */
+  margin: 2em 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  font-size: 14px;
+}
+
+#exhibit .convolver select,
+#exhibit .convolver button {
+  font: inherit;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 0;
+  padding: 6px 10px;
+}
+
+#exhibit .convolver button {
+  cursor: pointer;
+}
+
+#exhibit .convolver button:disabled {
+  color: #999;
+  border-color: #999;
+  cursor: default;
+}
+
+#exhibit .convolver.is-on button {
+  background: #000;
+  color: #fff;
+}
+
+#exhibit .convolver-note {
+  flex-basis: 100%;
+  width: auto;              /* override #exhibit p */
+  font-size: inherit;
+  margin: 0;
+  color: #666;
+}
+
+/* ============================================
    GALLERY GRID (_includes/gallery.html)
    ============================================ */
 
@@ -1080,6 +1128,8 @@ textarea {
     -webkit-overflow-scrolling: touch;
     z-index: 9999;
     line-height: 1.3;
+    /* full-screen overlay: needs its own opaque background, same tile as body */
+    background: #fff url(../src/Images/unprocessed/backgrounds/blue_roc.gif) repeat;
     -webkit-transition: left 200ms ease-in-out;
     transition: left 200ms ease-in-out;
   }
@@ -1264,6 +1314,10 @@ textarea {
   }
 
   #exhibit .slideshow {
+    width: 100%;
+  }
+
+  #exhibit .convolver {
     width: 100%;
   }
 
