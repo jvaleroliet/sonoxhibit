@@ -877,7 +877,7 @@ textarea {
 
 /* highlighter style - maybe you want to change colors? */
 .highlight {
-  background: #ccff00;
+  /* background: #ccff00; */
   color: #000;
 }
 
