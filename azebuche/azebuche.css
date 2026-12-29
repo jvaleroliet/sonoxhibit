@@ -1,0 +1,81 @@
+:root{
+  /* olive paper; dark mode is olive night */
+  --bg:#e3e1c9;--ink:#2a2f14;--soft:#66684b;--rule:#2a2f14;--hair:#cbc9ad;--plate:#d2d0b3;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#3a3f22;--ink:#eee8d0;--soft:#b0ac8b;--rule:#eee8d0;--hair:#555a39;--plate:#e4dfc4;color-scheme:dark}
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Times New Roman",Times,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+strong{font-weight:500}
+p{margin:0 0 1rem;line-height:1.45}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem)}
+
+/* masthead */
+.bar{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-size:13px}
+.bar nav{display:flex;gap:1.5rem}
+.bar a{text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.bar strong{font-size:15px;font-weight:400}
+h1{margin:clamp(1.5rem,4vw,2.5rem) 0 1rem;font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.15;
+  font-weight:700;font-style:italic;text-align:center}
+/* olive branch after the title, drawn in the text colour */
+.sprig{display:inline-block;height:.9em;aspect-ratio:480/340;margin-left:.2em;vertical-align:-.1em;background:currentColor;
+  -webkit-mask:url(olive-branch.png) center/contain no-repeat;mask:url(olive-branch.png) center/contain no-repeat}
+.intro{max-width:34rem;margin:0 auto clamp(1.5rem,4vw,2.5rem);font-size:16px;line-height:1.35;text-align:center}
+
+/* filters: pure CSS, no script */
+.filters{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.35rem 1.1rem;padding:.7rem 0 1.5rem;font-size:14px}
+.filters .break{flex-basis:100%;height:0}
+.count{text-transform:uppercase;letter-spacing:.04em;margin-right:1.25rem}
+.filters input{position:absolute;opacity:0;pointer-events:none}
+.filters label{cursor:pointer;color:var(--soft)}
+.filters label:hover{color:var(--ink)}
+.filters input:checked+label{color:var(--ink);text-decoration:underline;text-underline-offset:.25em}
+.filters sup{font-size:10px;margin-left:.15em}
+.none{padding:2rem 0;text-transform:uppercase;font-size:13px}
+
+/* index */
+ol{list-style:none;margin:0;padding:0}
+summary{list-style:none;cursor:pointer;padding:.3rem 0}
+summary::-webkit-details-marker{display:none}
+.row{display:flex;align-items:baseline;gap:1em}
+.row::before{content:"\25B6";font-size:.65em;width:1em;flex:none}
+details[open]>.row::before{content:"\25BC"}
+.t{margin-right:auto;font-weight:700}
+.p{font-style:italic;text-align:right}
+summary:hover .t,summary:hover .p{text-decoration:underline dotted;text-underline-offset:.25em}
+.o{display:block;margin-top:.1rem;font-weight:400;font-style:italic;color:var(--soft)} /* title in the original script */
+h1 .o{font-size:.55em}
+
+.entry{display:grid;gap:1rem;padding:.5rem 0 1.5rem 1.65em}
+.entry img,.media img{display:block;width:100%;height:auto;aspect-ratio:4/3;background:var(--plate)}
+.meta{font-size:13px;color:var(--soft)}
+audio{display:block;width:100%;margin:.25rem 0 .6rem}
+.dl{font-size:13px}
+
+/* recording page */
+.rec{display:grid;gap:0 1rem;border-top:1px solid var(--rule);padding-top:1rem}
+.facts{align-self:start;border-collapse:collapse;width:100%;margin-bottom:1.5rem;font-size:13px}
+.facts th,.facts td{text-align:left;vertical-align:baseline;padding:.4rem 0;border-bottom:1px solid var(--hair)}
+.facts th{width:6.5rem;font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.media img{margin-bottom:1rem}
+.body li{margin:0 0 1rem}
+.body h2{margin:2.5rem 0 .75rem;padding-top:.5rem;border-top:1px solid var(--hair);
+  font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;margin-top:clamp(3rem,6vw,5rem);
+  border-top:1px solid var(--rule);padding:.7rem 0;font-size:13px}
+
+/* text pages */
+.page{max-width:36rem;margin:0 auto;padding-bottom:3rem}
+.page h2{margin:2rem 0 .5rem;font-size:1em;font-style:italic}
+
+/* wider than a phone: two columns */
+@media (min-width:52rem){
+  .entry{grid-template-columns:minmax(0,20rem) minmax(0,1fr)}
+  .rec{grid-template-columns:minmax(0,20rem) minmax(0,34rem)}
+  .facts{grid-row:1/3;margin-bottom:0}
+}

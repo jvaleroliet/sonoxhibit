@@ -1,0 +1,45 @@
+# AZEBUCHE: archive texts and labels.
+# Edited from the panel at /azebuche/admin/ ("Archive settings").
+# A new tag or region only needs one item here: the filters, counts
+# and the panel's tag list update on the next build.
+
+intro: >-
+  A sonic archive of olive harvest songs, voices and soundscapes
+  from the Mediterranean Region.
+
+about: >-
+  “Olive Harvest Songbook” is a sonic-archival project exploring the connections between the olive harvest season across the Mediterranean. Initiated by <a href="https://sonomayrit.com" target="_blank">sono mayrit</a>, this project explores the songs, flavours and rituals that accompany the tradition of harvesting olives.
+  <br>
+  <br>
+  For centuries, the olive harvest season, a time of communal labor and celebration, has been accompanied by rituals, songs and traditions that reflect the connection between people and the land. As such, the olive tree transcends its botanical identity and serves as a symbol of intergenerational and interregional connectivity, cultural resistance and ecological sustainability.
+  <br>
+  <br>  
+  Given its multidimensional values and powerful role within its communities, “Olive Harvest Songbook” aspire to present an immersive, creative and well-rounded perspective on the ways olive trees are so embedded into the social imaginary across the Mediterranean, specially focusing on the songs, soundscapes, rituals, cuisines, political threats and cultural legacy around their harvest season.
+
+
+contribute: >-
+  If you want to contribute to the archive, or you have a proposal, please reach out by mail.
+
+  <br>
+
+  You can help with transcriptions, translations, recordings, locations, etc.
+
+contact: info@sonomayrit.com
+
+tags:
+  - id: song
+    label: Song
+  - id: soundscape
+    label: Soundscape
+  - id: testimony
+    label: Testimony
+  - id: food
+    label: Food
+
+regions:
+  - id: west
+    label: West Med
+  - id: centre
+    label: Central Med
+  - id: east
+    label: East Med
