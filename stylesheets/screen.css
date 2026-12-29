@@ -139,7 +139,7 @@ body {
   font-size: 12px;
   font-family: Georgia, 'Times New Roman', Times, serif;
   /* background: #fff; */
-  background: #fff url(../src/Images/unprocessed/backgrounds/b_1.jpg) repeat;
+  background: #fff url(../src/Images/static/backgrounds/b_1.jpg) repeat;
   color: #000;
   line-height: 1.3em;
   /* font-weight: 300; */
@@ -1139,7 +1139,7 @@ textarea {
     z-index: 9999;
     line-height: 1.3;
     /* full-screen overlay: needs its own opaque background, same tile as body */
-    background: #fff url(../src/Images/unprocessed/backgrounds/blue_roc.gif) repeat;
+    background: #fff url(../src/Images/static/backgrounds/blue_roc.gif) repeat;
     -webkit-transition: left 200ms ease-in-out;
     transition: left 200ms ease-in-out;
   }
